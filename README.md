@@ -2,72 +2,110 @@
 
 **Candidate Submission – Expernetic Data Engineering Intern Assessment**
 
-## Overview
+---
 
-This project implements a **production-ready, modular, and configuration-driven data engineering pipeline** for analyzing Airbnb market data from the **Inside Airbnb** dataset. The pipeline automates data ingestion, cleaning, validation, enrichment, dimensional modeling, and business analytics, culminating in AI-powered insight generation.
+# Overview
+
+This project implements a **production-ready, modular, and configuration-driven data engineering pipeline** for analyzing Airbnb market data from the **Inside Airbnb dataset**.
+
+The pipeline automates the complete data lifecycle, including:
+
+- Data ingestion
+- Data validation
+- Data cleaning
+- Data enrichment
+- Dimensional modeling
+- Analytical processing
+- AI-powered insight generation
 
 The solution demonstrates an end-to-end data engineering workflow by integrating traditional ETL processes, data warehousing, exploratory analytics, Natural Language Processing (NLP), and Large Language Models (LLMs) to generate actionable market intelligence.
 
 ---
 
-## Key Features
+# Key Features
 
-* **Automated ETL Pipeline** for data ingestion, cleaning, validation, and enrichment
-* **Incremental Processing** to avoid reprocessing unchanged datasets
-* **DuckDB Star Schema Warehouse** optimized for analytical queries
-* **Configuration-Driven Architecture** supporting multiple cities
-* **Exploratory Data Analysis (EDA)** with business-focused visualizations
-* **Geospatial, Temporal, Host, and Review Analytics**
-* **NLP-based Review Analysis** including sentiment analysis, topic modeling, and named entity recognition
-* **LLM-powered Insights** including executive summaries, retrieval-augmented question answering (RAG), and listing improvement recommendations
+- **Automated ETL Pipeline** for data ingestion, cleaning, validation, and enrichment
+- **Incremental Processing** using file-level change detection to avoid unnecessary reprocessing
+- **Data Quality Validation Framework** with metadata tracking
+- **DuckDB Star Schema Warehouse** optimized for analytical queries
+- **Configuration-Driven Architecture** supporting multiple cities
+- **Exploratory Data Analysis (EDA)** with business-focused insights
+- **Geospatial, Temporal, Host, and Review Analytics**
+- **NLP-based Review Analysis** including:
+  - Sentiment analysis
+  - Topic modeling
+  - Named Entity Recognition (NER)
+- **LLM-powered Insights** including:
+  - Executive summaries
+  - Retrieval-Augmented Generation (RAG) question answering
+  - Listing improvement recommendations
 
 ---
-
-# Generate Dataset Schema Documentation
-
-Generate comprehensive schema documentation for the source datasets. This utility inspects each dataset and produces a Markdown report containing:
-
-Column names
-Data types
-Sample values
-Minimum and maximum values (for numeric columns)
-Categorical/Text indicators (for non-numeric columns)
-
-Run:
-
-python src/files_schema.py <city_name>
-
-Example:
-
-python src/files_schema.py new-york-city
-
-The generated schema documentation is saved in the reports/ directory.
 
 # Repository Structure
 
 ```text
 .
-├── config/                     # Configuration files (city URLs, validation rules)
-├── data/                       # Raw, interim, processed data & SQLite metadata
-├── reports/                    # Generated reports (Markdown, JSON, charts)
+├── config/                         # Configuration files (city URLs, validation rules)
+├── data/                           # Raw, interim, processed datasets & SQLite metadata
+├── reports/                        # Generated reports, schema docs, visualizations
 ├── src/
-│   ├── pipeline.py             # Main ETL orchestration
-│   ├── clean.py                # Data cleaning & standardization
-│   ├── enrich.py               # Feature engineering & data enrichment
-│   ├── model.py                # DuckDB Star Schema creation
-│   ├── eda.py                  # Exploratory data analysis
-│   ├── geo_analysis.py         # Geographic analysis
-│   ├── temporal.py             # Temporal trends
-│   ├── host_analysis.py        # Host analysis
-│   ├── review.py               # Review analysis
-│   ├── nlp_analysis.py         # NLP pipeline
-│   ├── llm_insights.py         # RAG & LLM-powered insights
-│   └── recommendation_system.py# Listing recommendation engine
-├── analysis.ipynb              # Interactive SQL analysis notebook
+│   ├── pipeline.py                 # Main ETL orchestration
+│   ├── clean.py                    # Data cleaning & standardization
+│   ├── enrich.py                   # Feature engineering & enrichment
+│   ├── model.py                    # DuckDB Star Schema implementation
+│   ├── files_schema.py             # Dataset schema documentation generator
+│   ├── eda.py                      # Exploratory data analysis
+│   ├── geo_analysis.py             # Geographic analysis
+│   ├── temporal.py                 # Temporal trend analysis
+│   ├── host_analysis.py            # Host and supply-side analysis
+│   ├── review.py                   # Review and demand-side analysis
+│   ├── nlp_analysis.py             # NLP pipeline
+│   ├── llm_insights.py             # LLM-powered insights & RAG
+│   └── recommendation_system.py    # Listing recommendation engine
+├── analysis.ipynb                  # Interactive SQL analysis notebook
 ├── requirements.txt
 ├── .env
 └── README.md
 ```
+
+---
+
+# Dataset Schema Documentation
+
+The project includes an automated schema documentation utility that analyzes all processed datasets and generates detailed documentation.
+
+The schema report provides:
+
+- **Column names**
+- **Data types**
+- **Sample values**
+- **Minimum and maximum values** for numerical columns
+- **Categorical/Text indicators** for non-numeric columns
+
+Run:
+
+```bash
+python src/files_schema.py <city_name>
+```
+
+Example:
+
+```bash
+python src/files_schema.py new-york-city
+```
+
+Generated schema documentation is stored in:
+
+```text
+reports/
+```
+
+Example generated documentation:
+
+- listings.csv schema
+- calendar.csv schema
+- reviews.csv schema
 
 ---
 
@@ -77,6 +115,7 @@ The generated schema documentation is saved in the reports/ directory.
 
 ```bash
 git clone <repository-url>
+
 cd airbnb-market-intelligence-pipeline
 ```
 
@@ -84,10 +123,17 @@ cd airbnb-market-intelligence-pipeline
 
 ## 2. Install Dependencies
 
-Ensure **Python 3.10 or later** is installed.
+Ensure **Python 3.10+** is installed.
+
+Install required packages:
 
 ```bash
 pip install -r requirements.txt
+```
+
+Install NLP language model:
+
+```bash
 python -m spacy download en_core_web_sm
 ```
 
@@ -101,56 +147,67 @@ Create a `.env` file in the project root.
 GEMINI_API_KEY=your_api_key_here
 ```
 
-> The `.env` file is excluded via `.gitignore` to protect API credentials.
+> The `.env` file is included in `.gitignore` to protect API credentials.
 
 ---
 
-## 4. Configure City Data
+## 4. Configure Dataset Sources
 
-Before executing the pipeline, update **config/config.yaml** with the required Inside Airbnb dataset URLs for your target city.
+Before running the pipeline, update:
+
+```text
+config/config.yaml
+```
+
+with the required Inside Airbnb dataset URLs.
 
 Example:
 
 ```yaml
 cities:
   new-york-city:
-      listings: ...
-      calendar: ...
-      reviews: ...
-      neighbourhoods: ...
-      neighbourhoods_geojson: ...
+    listings: ...
+    calendar: ...
+    reviews: ...
+    neighbourhoods: ...
+    neighbourhoods_geojson: ...
 ```
 
 ---
 
 # Execution Workflow
 
-## Step 1 — Run the Data Engineering Pipeline
+## Step 1 — Run Data Engineering Pipeline
 
-The pipeline downloads, validates, cleans, enriches, and models the data into a DuckDB warehouse.
+The main pipeline downloads, validates, cleans, enriches, and models Airbnb data into a DuckDB analytical warehouse.
+
+Run:
 
 ```bash
 python src/pipeline.py <city_name>
 ```
 
-Example
+Example:
 
 ```bash
 python src/pipeline.py new-york-city
 ```
 
-Outputs include:
+Generated outputs:
 
-* Cleaned datasets
-* Enriched master dataset
-* DuckDB warehouse
-* Metadata and validation logs
+- Cleaned datasets
+- Enriched datasets
+- DuckDB warehouse
+- Metadata records
+- Validation logs
 
 ---
 
 ## Step 2 — Interactive SQL Analysis
 
-Use the notebook for exploratory SQL analysis and warehouse validation.
+The project includes an interactive notebook for querying and validating the analytical warehouse.
+
+Open:
 
 ```text
 analysis.ipynb
@@ -162,43 +219,49 @@ The notebook connects directly to:
 data/airbnb_warehouse.db
 ```
 
+It enables:
+
+- SQL exploration
+- Data validation
+- Business metric analysis
+
 ---
 
-## Step 3 — Exploratory Data Analysis
+# Step 3 — Exploratory Data Analysis
 
-Generate business intelligence reports.
+Generate analytical reports and visualizations.
 
-### Summary Statistics
+## Summary Statistics
 
 ```bash
 python src/eda.py <city_name>
 ```
 
-### Geographic Analysis
+## Geographic Analysis
 
 ```bash
 python src/geo_analysis.py <city_name>
 ```
 
-### Temporal Analysis
+## Temporal Analysis
 
 ```bash
 python src/temporal.py <city_name>
 ```
 
-### Host Analysis
+## Host Analysis
 
 ```bash
 python src/host_analysis.py <city_name>
 ```
 
-### Review Analysis
+## Review Analysis
 
 ```bash
 python src/review.py <city_name>
 ```
 
-Generated reports are stored in:
+All generated reports are stored in:
 
 ```text
 reports/
@@ -208,53 +271,65 @@ reports/
 
 # NLP & AI Features
 
-## Review Analysis
+## Review NLP Analysis
 
-Perform NLP on guest reviews.
+Analyze Airbnb guest reviews using NLP techniques.
+
+Run:
 
 ```bash
 python src/nlp_analysis.py <city_name>
 ```
 
-Features include:
+Capabilities:
 
-* Sentiment Analysis
-* Topic Modeling
-* Named Entity Recognition (NER)
+- Sentiment analysis
+- Topic discovery
+- Named Entity Recognition
 
 ---
 
-## LLM-Powered Insights
+# LLM-Powered Insights
 
-### Executive Summary
+## Generate Executive Summary
 
 ```bash
 python src/llm_insights.py <city_name> summarize
 ```
 
-### Retrieval-Augmented Question Answering (RAG)
+Generates business-oriented insights from analytical outputs.
+
+---
+
+## Retrieval-Augmented Question Answering (RAG)
 
 ```bash
 python src/llm_insights.py <city_name> qa
 ```
 
-### Listing Improvement Recommendations
+Allows natural language querying over generated insights.
+
+---
+
+## Listing Improvement Recommendations
 
 ```bash
 python src/llm_insights.py <city_name> recommend --listing-id <listing_id>
 ```
 
-Example
+Example:
 
 ```bash
 python src/llm_insights.py new-york-city recommend --listing-id 12345
 ```
 
+Provides AI-generated recommendations to improve listing performance.
+
 ---
 
 # Recommendation System
 
-Launch the interactive recommendation engine.
+Launch the interactive listing recommendation system.
 
 ```bash
 python src/recommendation_system.py <city_name> --interactive
@@ -264,34 +339,38 @@ python src/recommendation_system.py <city_name> --interactive
 
 # Technologies Used
 
-* **Python**
-* **DuckDB**
-* **SQLite**
-* **Pandas**
-* **NumPy**
-* **PyYAML**
-* **spaCy**
-* **Scikit-learn**
-* **Sentence Transformers**
-* **Google Gemini API**
-* **FAISS / RAG**
-* **Matplotlib & Seaborn**
+- **Python**
+- **DuckDB**
+- **SQLite**
+- **Pandas**
+- **NumPy**
+- **PyYAML**
+- **spaCy**
+- **Scikit-learn**
+- **Sentence Transformers**
+- **Google Gemini API**
+- **FAISS**
+- **Retrieval-Augmented Generation (RAG)**
+- **Matplotlib**
+- **Seaborn**
 
 ---
 
-# Deliverables
+# Project Deliverables
 
 This repository includes:
 
-* Production-ready ETL pipeline
-* Data quality validation framework
-* Star schema data warehouse
-* Exploratory data analysis
-* Business intelligence reports
-* NLP analysis
-* LLM-powered executive summaries
-* Retrieval-Augmented Generation (RAG) chatbot
-* Listing recommendation engine
+- Production-ready ETL pipeline
+- Incremental data processing framework
+- Data quality validation system
+- Automated schema documentation
+- DuckDB star schema warehouse
+- Exploratory data analysis reports
+- Business intelligence insights
+- NLP-based review analytics
+- LLM-powered executive summaries
+- Retrieval-Augmented Generation (RAG) system
+- AI-powered listing recommendation engine
 
 ---
 
@@ -299,4 +378,7 @@ This repository includes:
 
 **Sajini Gunasinghe**
 
+BSc (Hons) Information Technology  
+Specialization in Data Science
 
+**Expernetic Data Engineering Intern Assessment**

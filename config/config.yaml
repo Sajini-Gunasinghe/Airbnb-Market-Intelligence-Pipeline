@@ -1,0 +1,56 @@
+# -----------------------------------------------------------------------------
+# Pipeline configuration
+# Add one entry per city you want to ingest. URLs follow the Inside Airbnb
+# pattern: https://data.insideairbnb.com/{country}/{region}/{city}/{date}/data/{file}
+# Find exact URLs for your chosen city at https://insideairbnb.com/get-the-data/
+# -----------------------------------------------------------------------------
+
+cities:
+  new-york-city:
+    listings: "https://data.insideairbnb.com/united-states/ny/new-york-city/2026-06-14/data/listings.csv.gz"
+    calendar: "https://data.insideairbnb.com/united-states/ny/new-york-city/2026-06-14/data/calendar.csv.gz"
+    reviews: "https://data.insideairbnb.com/united-states/ny/new-york-city/2026-06-14/data/reviews.csv.gz"
+    neighbourhoods: "https://data.insideairbnb.com/united-states/ny/new-york-city/2026-06-14/visualisations/neighbourhoods.csv"
+    neighbourhoods_geojson: "https://data.insideairbnb.com/united-states/ny/new-york-city/2026-06-14/visualisations/neighbourhoods.geojson"
+  london:
+    listings: "https://data.insideairbnb.com/united-kingdom/england/london/2026-06-19/data/listings.csv.gz"
+    calendar: "https://data.insideairbnb.com/united-kingdom/england/london/2026-06-19/data/calendar.csv.gz"
+    reviews: "https://data.insideairbnb.com/united-kingdom/england/london/2026-06-19/data/reviews.csv.gz"
+    neighbourhoods: "https://data.insideairbnb.com/united-kingdom/england/london/2026-06-19/visualisations/neighbourhoods.csv"
+    neighbourhoods_geojson: "https://data.insideairbnb.com/united-kingdom/england/london/2026-06-19/visualisations/neighbourhoods.geojson"
+# -----------------------------------------------------------------------------
+# Domain validation rules (used by src/validate.py)
+# -----------------------------------------------------------------------------
+validation_rules:
+  listings:
+    price: { min: 0, allow_null: false }
+    latitude: { min: -90, max: 90 }
+    longitude: { min: -180, max: 180 }
+    minimum_nights: { min: 1 }
+    maximum_nights: { min: 1 }
+    accommodates: { min: 1 }
+    availability_365: { min: 0, max: 365 }
+    number_of_reviews: { min: 0 }
+    review_scores_rating: { min: 0, max: 5 }
+  calendar:
+    price: { min: 0 }
+    minimum_nights: { min: 1 }
+    maximum_nights: { min: 1 }
+
+# -----------------------------------------------------------------------------
+# Outlier detection settings
+# -----------------------------------------------------------------------------
+outlier_detection:
+  method: "iqr"          # iqr | zscore
+  iqr_multiplier: 1.5
+  zscore_threshold: 3.0
+  fields:
+    listings: [price, minimum_nights, maximum_nights, availability_365, number_of_reviews, accommodates]
+    calendar: [price, minimum_nights, maximum_nights]
+
+# -----------------------------------------------------------------------------
+# Fuzzy duplicate detection settings
+# -----------------------------------------------------------------------------
+dedup:
+  fuzzy_match_fields: [name, host_id, neighbourhood_cleansed]
+  fuzzy_threshold: 92     # rapidfuzz similarity score (0-100)

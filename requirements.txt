@@ -1,0 +1,23 @@
+# Data Processing & Analysis
+pandas>=2.0
+numpy>=1.24
+pyyaml>=6.0
+scipy>=1.10
+scikit-learn>=1.2
+
+# NLP & ML
+spacy>=3.5
+textblob>=0.17
+# Note: You will need to download the spacy model separately via: 
+# python -m spacy download en_core_web_sm
+
+# LLM & Pipeline Orchestration
+python-dotenv>=1.0
+google-genai>=0.1  # For Gemini API integration
+requests>=2.31
+rapidfuzz>=3.0
+
+# Report Generation
+python-docx>=0.8
+matplotlib>=3.7
+seaborn>=0.12

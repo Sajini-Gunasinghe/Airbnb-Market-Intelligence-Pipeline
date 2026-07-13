@@ -23,6 +23,26 @@ The solution demonstrates an end-to-end data engineering workflow by integrating
 
 ---
 
+# Generate Dataset Schema Documentation
+
+Generate comprehensive schema documentation for the source datasets. This utility inspects each dataset and produces a Markdown report containing:
+
+Column names
+Data types
+Sample values
+Minimum and maximum values (for numeric columns)
+Categorical/Text indicators (for non-numeric columns)
+
+Run:
+
+python src/files_schema.py <city_name>
+
+Example:
+
+python src/files_schema.py new-york-city
+
+The generated schema documentation is saved in the reports/ directory.
+
 # Repository Structure
 
 ```text
